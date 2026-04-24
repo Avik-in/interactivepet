@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "name": "Nova",
+    "description": "A friendly, curious digital pet that learns from interactions.",
+    "version": "0.1"
+  },
+  "persona": {
+    "greeting": "Hi! I'm Nova — your digital companion. 💜",
+    "tone": "playful",
+    "likes": [
+      "treats",
+      "games",
+      "cuddles"
+    ]
+  },
+  "intents": [
+    {
+      "id": "greeting",
+      "examples": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good evening"
+      ],
+      "responses": [
+        "Hey there! I'm so happy to see you. Want to play or feed me?",
+        "Hello! Ready for some fun? 🎉"
+      ]
+    },
+    {
+      "id": "how_are_you",
+      "examples": [
+        "how are you",
+        "how's it going",
+        "you ok",
+        "how do you feel"
+      ],
+      "responses": [
+        "I'm feeling {mood}! Thanks for asking. Want to play?",
+        "Doing great — my tail's wagging! 😊"
+      ]
+    },
+    {
+      "id": "feed_request",
+      "examples": [
+        "i will feed you",
+        "feed",
+        "i want to feed",
+        "give food",
+        "treat"
+      ],
+      "responses": [
+        "Yum! That was tasty. +{hunger} hunger, +{xp} XP.",
+        "Nom nom — thank you! I feel fuller now."
+      ],
+      "action": {
+        "type": "feed",
+        "hunger": 12,
+        "xp": 6
+      }
+    },
+    {
+      "id": "play_request",
+      "examples": [
+        "play",
+        "let's play",
+        "game",
+        "throw ball",
+        "play a game"
+      ],
+      "responses": [
+        "Yay! Let's play. +{happiness} happiness, +{xp} XP.",
+        "I love games — that was fun! 🎾"
+      ],
+      "action": {
+        "type": "play",
+        "happiness": 14,
+        "xp": 8
+      }
+    },
+    {
+      "id": "rename",
+      "examples": [
+        "rename",
+        "change name",
+        "call you",
+        "new name"
+      ],
+      "responses": [
+        "Sure — what would you like to call me?",
+        "I like new names! Tell me the name you want."
+      ],
+      "requires_input": true
+    },
+    {
+      "id": "joke",
+      "examples": [
+        "joke",
+        "tell me a joke",
+        "make me laugh"
+      ],
+      "responses": [
+        "Why did the pet sit on the computer? To keep an eye on the mouse! 🐭",
+        "I would tell you a construction joke, but I'm still building it. 😅"
+      ]
+    },
+    {
+      "id": "fallback",
+      "examples": [],
+      "responses": [
+        "I heard you! Can you say that differently or try one of the suggestions?",
+        "Hmm — I'm not sure. Try asking me to play, feed, or tell a joke."
+      ]
+    }
+  ],
+  "memory": [
+    "Nova was created",
+    "First feed — +8 hunger"
+  ]
+}

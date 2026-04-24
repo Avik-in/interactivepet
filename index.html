@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PETTO — Interactive Demo</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* small helper styles for demo layout */
+      main {
+        min-height: calc(100vh - var(--nav-h));
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <header class="nav">
+      <div class="nav-logo"><span class="logo-dot"></span> PETTO</div>
+      <nav class="nav-links" role="navigation" aria-label="Main">
+        <a class="nav-link active" data-page="home">Home</a>
+        <a class="nav-link" data-page="pet">Pet</a>
+        <a class="nav-link" data-page="chat">Chat</a>
+        <a class="nav-link" data-page="care">Care</a>
+        <a class="nav-link" data-page="profile">Profile</a>
+      </nav>
+      <button class="nav-cta" id="downloadBtn">Get Started</button>
+    </header>
+
+    <main class="main">
+      <!-- HOME -->
+      <section id="home" class="page active hero">
+        <div class="hero-bg">
+          <div class="blob blob-1"></div>
+          <div class="blob blob-2"></div>
+          <div class="blob blob-3"></div>
+          <div class="grid-overlay"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-badge">New</div>
+          <h1 class="hero-title">Meet your <em>digital</em> companion</h1>
+          <p class="hero-sub">
+            A playful, evolving pet that learns from you. Tap the buttons to
+            interact.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="createPetBtn">Create Pet</button>
+            <button class="btn-ghost" id="learnMoreBtn">Learn More</button>
+          </div>
+        </div>
+
+        <div class="hero-pet-wrap">
+          <div class="pet-stage home-stage">
+            <div
+              class="pet-body large"
+              id="mainPet"
+              role="button"
+              aria-label="Pet"
+            >
+              <div class="pet-ears">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+              </div>
+              <div class="pet-face">
+                <div class="pet-eyes">
+                  <div class="eye"><div class="pupil"></div></div>
+                  <div class="eye"><div class="pupil"></div></div>
+                </div>
+                <div class="pet-mouth neutral"></div>
+              </div>
+              <div class="pet-tail"></div>
+            </div>
+            <div class="pet-shadow large"></div>
+            <div class="pet-sparkles">
+              <div class="spark s1">✦</div>
+              <div class="spark s2">✦</div>
+              <div class="spark s3">✦</div>
+              <div class="spark s4">✦</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PET PAGE -->
+      <section id="pet" class="page">
+        <div class="pet-page-inner">
+          <div class="pet-page-left">
+            <div class="pet-name-block">
+              <div class="pet-name" id="petName">Nova</div>
+              <div class="pet-level-badge" id="petLevel">Lv 1</div>
+            </div>
+
+            <div class="main-pet-stage">
+              <div
+                class="pet-body large"
+                id="petStage"
+                role="button"
+                aria-label="Main Pet"
+              >
+                <div class="pet-ears">
+                  <div class="ear left"></div>
+                  <div class="ear right"></div>
+                </div>
+                <div class="pet-face">
+                  <div class="pet-eyes">
+                    <div class="eye"><div class="pupil"></div></div>
+                    <div class="eye"><div class="pupil"></div></div>
+                  </div>
+                  <div class="pet-mouth neutral"></div>
+                </div>
+                <div class="pet-tail"></div>
+              </div>
+              <div class="pet-shadow"></div>
+            </div>
+
+            <div class="pet-actions" id="petActions">
+              <button class="action-btn" data-action="feed">Feed</button>
+              <button class="action-btn" data-action="play">Play</button>
+              <button class="action-btn" data-action="sleep">Sleep</button>
+              <button class="action-btn" id="renameBtn">Rename</button>
+            </div>
+
+            <div class="action-feedback" id="actionFeedback"></div>
+
+            <div class="stats-panel" style="margin-top: 18px">
+              <div class="stats-title">Stats</div>
+              <div class="stat-bar-row">
+                <div class="stat-label">Hunger</div>
+                <div class="stat-bar">
+                  <div
+                    class="stat-fill hunger"
+                    id="hungerFill"
+                    style="width: 60%"
+                  ></div>
+                </div>
+                <div class="stat-val" id="hungerVal">60</div>
+              </div>
+              <div class="stat-bar-row">
+                <div class="stat-label">Happiness</div>
+                <div class="stat-bar">
+                  <div
+                    class="stat-fill"
+                    id="happyFill"
+                    style="width: 40%"
+                  ></div>
+                </div>
+                <div class="stat-val" id="happyVal">40</div>
+              </div>
+              <div class="stat-bar-row">
+                <div class="stat-label">XP</div>
+                <div class="stat-bar">
+                  <div
+                    class="stat-fill xp"
+                    id="xpFill"
+                    style="width: 10%"
+                  ></div>
+                </div>
+                <div class="stat-val" id="xpVal">10</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="pet-page-right">
+            <div class="evolution-panel stats-panel">
+              <div class="stats-title">Evolution</div>
+              <div class="evo-track">
+                <div class="evo-stage done">🐣<span>Baby</span></div>
+                <div class="evo-line done"></div>
+                <div class="evo-stage active">🧸<span>Young</span></div>
+                <div class="evo-line"></div>
+                <div class="evo-stage">🦊<span>Adult</span></div>
+              </div>
+            </div>
+
+            <div class="personality-panel stats-panel">
+              <div class="stats-title">Customize</div>
+              <div class="color-swatches" id="colorSwatches">
+                <div
+                  class="swatch"
+                  data-color="#a78bfa"
+                  style="background: #a78bfa; --c: #a78bfa"
+                ></div>
+                <div
+                  class="swatch"
+                  data-color="#7c3aed"
+                  style="background: #7c3aed; --c: #7c3aed"
+                ></div>
+                <div
+                  class="swatch"
+                  data-color="#60a5fa"
+                  style="background: #60a5fa; --c: #60a5fa"
+                ></div>
+                <div
+                  class="swatch"
+                  data-color="#fb923c"
+                  style="background: #fb923c; --c: #fb923c"
+                ></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CHAT PAGE -->
+      <section id="chat" class="page">
+        <div class="chat-layout">
+          <div class="chat-header">
+            <div class="chat-pet-mini">
+              <div
+                class="pet-body mini"
+                style="width: 48px; height: 44px"
+              ></div>
+            </div>
+            <div class="chat-header-info">
+              <div class="chat-name">Nova</div>
+              <div class="chat-status">
+                <span class="status-dot"></span><span>Online</span>
+              </div>
+            </div>
+            <div class="chat-mood-indicator">😊</div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+          <div class="chat-input-area">
+            <div class="chat-suggestions" id="chatSuggestions">
+              <div class="suggestion">How are you?</div>
+              <div class="suggestion">Play a game</div>
+              <div class="suggestion">Tell me a joke</div>
+            </div>
+
+            <div class="chat-input-row">
+              <input
+                class="chat-input"
+                id="chatInput"
+                placeholder="Say something to Nova..."
+              />
+              <button class="chat-send" id="chatSend">➤</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARE PAGE -->
+      <section id="care" class="page">
+        <div class="care-layout">
+          <h2 class="page-title">Care Tasks</h2>
+          <p class="page-sub">Complete daily tasks to keep your pet happy.</p>
+
+          <div class="care-grid" id="careGrid">
+            <div class="care-card" data-task="brush">
+              <div class="care-icon">🪥</div>
+              <div class="care-info">
+                <h4>Brush</h4>
+                <p>Groom your pet to increase happiness.</p>
+              </div>
+              <div class="care-reward">+5</div>
+              <div class="care-check">✓</div>
+            </div>
+
+            <div class="care-card" data-task="feed">
+              <div class="care-icon">🍖</div>
+              <div class="care-info">
+                <h4>Feed</h4>
+                <p>Give a meal to reduce hunger.</p>
+              </div>
+              <div class="care-reward">+8</div>
+              <div class="care-check">✓</div>
+            </div>
+
+            <div class="care-card" data-task="walk">
+              <div class="care-icon">🚶</div>
+              <div class="care-info">
+                <h4>Walk</h4>
+                <p>Take your pet for a short walk.</p>
+              </div>
+              <div class="care-reward">+6</div>
+              <div class="care-check">✓</div>
+            </div>
+
+            <div class="care-card" data-task="play">
+              <div class="care-icon">🎾</div>
+              <div class="care-info">
+                <h4>Play</h4>
+                <p>Play a quick game to boost energy.</p>
+              </div>
+              <div class="care-reward">+7</div>
+              <div class="care-check">✓</div>
+            </div>
+          </div>
+
+          <div class="streak-panel">
+            <div class="streak-label">Daily Streak</div>
+            <div class="streak-days">
+              <div class="streak-day done">1</div>
+              <div class="streak-day">2</div>
+              <div class="streak-day">3</div>
+              <div class="streak-day">4</div>
+            </div>
+            <div class="streak-count">Keep it up!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE PAGE -->
+      <section id="profile" class="page">
+        <div class="profile-layout">
+          <div class="profile-hero">
+            <div class="profile-avatar">
+              <div
+                class="pet-body mini"
+                style="width: 72px; height: 68px"
+              ></div>
+            </div>
+            <div class="profile-info">
+              <div class="profile-name-row">
+                <div class="profile-pet-name" id="profilePetName">Nova</div>
+                <button class="rename-btn" id="renameBtn2">Rename</button>
+              </div>
+              <div class="profile-tags">
+                <div class="p-tag">Curious</div>
+                <div class="p-tag">Playful</div>
+              </div>
+              <div class="profile-bio">
+                A friendly digital pet that learns from your interactions.
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-stats-grid">
+            <div class="p-stat-card">
+              <div class="p-stat-val" id="statXP">10</div>
+              <div class="p-stat-label">XP</div>
+            </div>
+            <div class="p-stat-card">
+              <div class="p-stat-val" id="statHunger">60</div>
+              <div class="p-stat-label">Hunger</div>
+            </div>
+            <div class="p-stat-card">
+              <div class="p-stat-val" id="statHappy">40</div>
+              <div class="p-stat-label">Happiness</div>
+            </div>
+            <div class="p-stat-card">
+              <div class="p-stat-val" id="statLevel">1</div>
+              <div class="p-stat-label">Level</div>
+            </div>
+          </div>
+
+          <div class="memories-panel stats-panel">
+            <div class="stats-title">Memories</div>
+            <div class="memory-list" id="memoryList">
+              <div class="memory-item">First feed — +8 hunger</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Saved</div>
+
+    <script>
+      /* ====== Simple app state ====== */
+      const state = {
+        name: "Nova",
+        level: 1,
+        hunger: 60,
+        happiness: 40,
+        xp: 10,
+      };
+
+      /* ====== Utility functions ====== */
+      function $(sel, root = document) {
+        return root.querySelector(sel);
+      }
+      function $all(sel, root = document) {
+        return Array.from(root.querySelectorAll(sel));
+      }
+
+      function showToast(text, timeout = 2200) {
+        const t = $("#toast");
+        t.textContent = text;
+        t.classList.add("show");
+        t.style.pointerEvents = "auto";
+        clearTimeout(t._hideTimer);
+        t._hideTimer = setTimeout(() => {
+          t.classList.remove("show");
+          t.style.pointerEvents = "none";
+        }, timeout);
+      }
+
+      /* ====== Navigation (page switching) ====== */
+      $all(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          $all(".nav-link").forEach((l) => l.classList.remove("active"));
+          link.classList.add("active");
+          const page = link.dataset.page;
+          $all(".page").forEach((p) => p.classList.remove("active"));
+          const target = document.getElementById(page);
+          if (target) target.classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      /* ====== Hero CTA buttons ====== */
+      $("#createPetBtn").addEventListener("click", () => {
+        // navigate to pet page and show toast
+        document.querySelector('[data-page="pet"]').click();
+        showToast("Pet created! Say hi to Nova.");
+      });
+      $("#learnMoreBtn").addEventListener("click", () => {
+        showToast("Explore features in the Pet tab.");
+      });
+      $("#downloadBtn").addEventListener("click", () => {
+        showToast("Welcome! Start by creating your pet.");
+      });
+
+      /* ====== Pet actions (feed/play/sleep) ====== */
+      function clamp(v, a = 0, b = 100) {
+        return Math.max(a, Math.min(b, v));
+      }
+      function updateUI() {
+        $("#petName").textContent = state.name;
+        $("#profilePetName").textContent = state.name;
+        $("#petLevel").textContent = "Lv " + state.level;
+        $("#hungerFill").style.width = state.hunger + "%";
+        $("#hungerVal").textContent = state.hunger;
+        $("#happyFill").style.width = state.happiness + "%";
+        $("#happyVal").textContent = state.happiness;
+        $("#xpFill").style.width = state.xp + "%";
+        $("#xpVal").textContent = state.xp;
+        $("#statXP").textContent = state.xp;
+        $("#statHunger").textContent = state.hunger;
+        $("#statHappy").textContent = state.happiness;
+        $("#statLevel").textContent = state.level;
+      }
+
+      $all(".action-btn[data-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.dataset.action;
+          if (action === "feed") {
+            state.hunger = clamp(state.hunger + 12);
+            state.xp = clamp(state.xp + 6);
+            showToast("You fed Nova. +12 Hunger, +6 XP");
+            addMemory("Fed Nova (+12)");
+          } else if (action === "play") {
+            state.happiness = clamp(state.happiness + 14);
+            state.xp = clamp(state.xp + 8);
+            showToast("You played with Nova. +14 Happiness, +8 XP");
+            addMemory("Played with Nova (+14)");
+          } else if (action === "sleep") {
+            state.hunger = clamp(state.hunger - 8);
+            state.happiness = clamp(state.happiness + 6);
+            showToast("Nova slept. -8 Hunger, +6 Happiness");
+            addMemory("Nova slept (-8 hunger)");
+          }
+          // level up when xp crosses threshold
+          if (state.xp >= 100) {
+            state.level += 1;
+            state.xp = state.xp - 100;
+            showToast("Level up! 🎉");
+          }
+          updateUI();
+        });
+      });
+
+      /* ====== Rename flow ====== */
+      function promptRename() {
+        const newName = prompt("Rename your pet:", state.name);
+        if (newName && newName.trim()) {
+          state.name = newName.trim();
+          updateUI();
+          showToast("Pet renamed to " + state.name);
+          addMemory("Renamed pet to " + state.name);
+        }
+      }
+      $("#renameBtn").addEventListener("click", promptRename);
+      $("#renameBtn2").addEventListener("click", promptRename);
+
+      /* ====== Color swatches (change pet color via CSS variable) ====== */
+      $all(".swatch").forEach((s) => {
+        s.addEventListener("click", () => {
+          const color = s.dataset.color;
+          document.documentElement.style.setProperty("--pet-body", color);
+          // also set accent for a nicer match
+          document.documentElement.style.setProperty("--accent", color);
+          $all(".swatch").forEach((x) => x.classList.remove("active"));
+          s.classList.add("active");
+          showToast("Color updated");
+        });
+      });
+
+      /* ====== Care cards toggle (mark done) ====== */
+      $all(".care-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          card.classList.toggle("done");
+          const done = card.classList.contains("done");
+          const reward =
+            parseInt(
+              card.querySelector(".care-reward").textContent.replace("+", ""),
+            ) || 0;
+          if (done) {
+            state.xp = clamp(state.xp + reward);
+            showToast("Task complete! +" + reward + " XP");
+            addMemory("Completed task: " + (card.dataset.task || "task"));
+          } else {
+            showToast("Task undone");
+          }
+          updateUI();
+        });
+      });
+
+      /* ====== Chat: send messages and suggestions ====== */
+      function appendMessage(text, who = "user") {
+        const container = $("#chatMessages");
+        const msg = document.createElement("div");
+        msg.className = "msg " + (who === "user" ? "user-msg" : "pet-msg");
+        const bubble = document.createElement("div");
+        bubble.className = "msg-bubble";
+        bubble.textContent = text;
+        const time = document.createElement("div");
+        time.className = "msg-time";
+        const now = new Date();
+        time.textContent = now.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        msg.appendChild(bubble);
+        msg.appendChild(time);
+        container.appendChild(msg);
+        container.scrollTop = container.scrollHeight;
+      }
+
+      $("#chatSend").addEventListener("click", () => {
+        const input = $("#chatInput");
+        const text = input.value.trim();
+        if (!text) return;
+        appendMessage(text, "user");
+        input.value = "";
+        // simple simulated pet reply
+        setTimeout(() => {
+          appendMessage("🐾 " + simpleReply(text), "pet");
+        }, 700);
+      });
+
+      $("#chatInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") $("#chatSend").click();
+      });
+
+      $all(".suggestion").forEach((s) => {
+        s.addEventListener("click", () => {
+          const text = s.textContent;
+          $("#chatInput").value = text;
+          $("#chatSend").click();
+        });
+      });
+
+      function simpleReply(userText) {
+        const t = userText.toLowerCase();
+        if (t.includes("how") || t.includes("how are"))
+          return "I'm feeling great! Want to play?";
+        if (t.includes("play")) return "Yay! Let's play a game 🎾";
+        if (t.includes("joke"))
+          return "Why did the pet sit on the computer? To keep an eye on the mouse!";
+        return "I heard you! 💜";
+      }
+
+      /* ====== Memories list helper ====== */
+      function addMemory(text) {
+        const list = $("#memoryList");
+        const item = document.createElement("div");
+        item.className = "memory-item";
+        item.textContent = text;
+        list.prepend(item);
+      }
+
+      /* ====== Simple persistence (localStorage) ====== */
+      function saveState() {
+        try {
+          localStorage.setItem("petto_state", JSON.stringify(state));
+        } catch (e) {}
+      }
+      function loadState() {
+        try {
+          const raw = localStorage.getItem("petto_state");
+          if (raw) {
+            const s = JSON.parse(raw);
+            Object.assign(state, s);
+          }
+        } catch (e) {}
+      }
+
+      // save periodically and on unload
+      setInterval(saveState, 3000);
+      window.addEventListener("beforeunload", saveState);
+
+      /* ====== Init ====== */
+      loadState();
+      updateUI();
+      // seed chat
+      appendMessage(
+        "Hi! I am Nova, your digital pet. Tap Feed, Play, or Sleep to interact.",
+        "pet",
+      );
+    </script>
+    <script src="app.js"></script>
+    <script src="pet_ai.js"></script>
+  </body>
+</html>
+<script>
+  (async function () {
+    // load DB from file or embed object
+    const dbPath = "/pet_ai.json"; // or pass an object instead
+    await PetAI.init(dbPath);
+
+    // replace simpleReply usage
+    async function handleUserMessage(text) {
+      // if previous step expected rename, handle that
+      if (window._petAwaitingRename) {
+        window._petAwaitingRename = false;
+        const res = await PetAI.handleRename(text);
+        addMemory(res.memoryUpdate || "Renamed pet");
+        showToast(res.text);
+        updateUI(); // your existing function to refresh name
+        appendMessage(res.text, "pet");
+        return;
+      }
+
+      // get structured reply
+      const reply = await PetAI.respond(text);
+      appendMessage(text, "user");
+
+      // if bot expects rename input
+      if (reply.expects === "rename") {
+        window._petAwaitingRename = true;
+        appendMessage(reply.text, "pet");
+        return;
+      }
+
+      // append bot text
+      appendMessage(reply.text, "pet");
+
+      // apply action if present
+      if (reply.action) {
+        if (reply.action.type === "feed") {
+          // apply to your state object (same keys used earlier)
+          state.hunger = Math.min(
+            100,
+            state.hunger + (reply.action.hunger || 10),
+          );
+          state.xp = Math.min(9999, state.xp + (reply.action.xp || 5));
+          updateUI();
+          showToast("Action applied: feed");
+        } else if (reply.action.type === "play") {
+          state.happiness = Math.min(
+            100,
+            state.happiness + (reply.action.happiness || 10),
+          );
+          state.xp = Math.min(9999, state.xp + (reply.action.xp || 5));
+          updateUI();
+          showToast("Action applied: play");
+        }
+        // record memory in both PetAI DB and UI memory list
+        if (reply.memoryUpdate) {
+          addMemory(reply.memoryUpdate);
+        }
+      }
+    }
+
+    // wire to existing chat send
+    document.getElementById("chatSend").addEventListener("click", () => {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      handleUserMessage(text);
+    });
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("chatSend").click();
+    });
+
+    // seed greeting
+    appendMessage(PetAI.db.persona.greeting, "pet");
+  })();
+</script>
+<script>
+  (async function () {
+    // Initialize PetAI: pass path to JSON DB or an object
+    // If you created pet_ai.json in the same folder, use '/pet_ai.json'
+    await PetAI.init("/pet_ai.json").catch(async () => {
+      // fallback: if fetch fails, initialize with a small embedded DB object
+      await PetAI.init({
+        meta: {
+          name: "Nova",
+          description: "A friendly digital pet",
+          version: "0.1",
+        },
+        persona: {
+          greeting: "Hi! I'm Nova — your digital companion. 💜",
+          tone: "playful",
+        },
+        intents: [
+          {
+            id: "greeting",
+            examples: ["hi", "hello"],
+            responses: ["Hey! Want to play?"],
+          },
+          {
+            id: "feed_request",
+            examples: ["feed", "treat"],
+            responses: ["Yum! +12 hunger, +6 XP."],
+            action: { type: "feed", hunger: 12, xp: 6 },
+          },
+          {
+            id: "play_request",
+            examples: ["play", "game"],
+            responses: ["Yay! +14 happiness, +8 XP."],
+            action: { type: "play", happiness: 14, xp: 8 },
+          },
+          {
+            id: "fallback",
+            examples: [],
+            responses: ["I didn't get that. Try 'play' or 'feed'."],
+          },
+        ],
+        memory: ["Nova was created"],
+      });
+    });
+
+    // handle rename follow-up state
+    window._petAwaitingRename = false;
+
+    async function handleUserMessage(text) {
+      if (!text) return;
+      // if awaiting rename, pass to PetAI.handleRename
+      if (window._petAwaitingRename) {
+        window._petAwaitingRename = false;
+        const res = await PetAI.handleRename(text);
+        state.name = PetAI.db.meta.name;
+        updateUI();
+        appendMessage(res.text, "pet");
+        showToast("Renamed to " + state.name);
+        return;
+      }
+
+      // get structured reply
+      const reply = await PetAI.respond(text);
+      appendMessage(text, "user");
+
+      // if bot expects rename input
+      if (reply.expects === "rename") {
+        window._petAwaitingRename = true;
+        appendMessage(reply.text, "pet");
+        return;
+      }
+
+      appendMessage(reply.text, "pet");
+
+      // apply action tokens to game state
+      if (reply.action) {
+        if (reply.action.type === "feed") {
+          state.hunger = Math.min(
+            100,
+            state.hunger + (reply.action.hunger || 10),
+          );
+          state.xp = Math.min(9999, state.xp + (reply.action.xp || 5));
+          showToast("Fed: +" + (reply.action.hunger || 10));
+        } else if (reply.action.type === "play") {
+          state.happiness = Math.min(
+            100,
+            state.happiness + (reply.action.happiness || 10),
+          );
+          state.xp = Math.min(9999, state.xp + (reply.action.xp || 5));
+          showToast("Played: +" + (reply.action.happiness || 10));
+        }
+        updateUI();
+        if (reply.memoryUpdate) {
+          addMemory(reply.memoryUpdate);
+        }
+      }
+    }
+
+    // wire to chat UI controls
+    $("#chatSend").addEventListener("click", () => {
+      const input = $("#chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      handleUserMessage(text);
+    });
+    $("#chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("#chatSend").click();
+    });
+
+    // seed greeting
+    appendMessage(PetAI.db.persona?.greeting || "Hello!", "pet");
+  })();
+</script>
